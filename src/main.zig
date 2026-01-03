@@ -12,9 +12,9 @@ pub fn main() !void {
     while (!rl.windowShouldClose()) {
         rl.beginDrawing();
         rl.clearBackground(.{
-            .r = 24,
-            .g = 22,
-            .b = 22,
+            .r = 18,
+            .g = 18,
+            .b = 18,
             .a = 255,
         });
         rl.endDrawing();
