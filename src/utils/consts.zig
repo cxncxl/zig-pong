@@ -18,7 +18,9 @@ pub const ball = .{
         .b = 230,
         .a = 255,
     },
-    .speed = canvasH * 1,
+    .speed = canvasH * 0.9,
+    // maximum angle for radmon ball velocity rotation simulating ball rotation
+    .maxRotationDeviationDeg = 15,
 };
 
 pub const winningScore = 8;

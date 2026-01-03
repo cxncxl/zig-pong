@@ -1,3 +1,4 @@
+const std = @import("std");
 const rl = @import("raylib");
 
 const GameState = @import("../data/game-state.zig").GameState;
@@ -128,6 +129,24 @@ pub const Physics = struct {
                         .x = -state.ball.velocity.x,
                         .y = state.ball.velocity.y,
                     };
+
+                    // add random rotation to make it more fun
+                    const rectCenterY = box.rect.y + (box.rect.height * 0.5);
+                    const ballCenterY = state.ball.position.y;
+                    const dy = @abs(rectCenterY - ballCenterY);
+                    const randomAngle = @as(f32, @floatFromInt(rl.getRandomValue(
+                        0,
+                        // 1 / (dy / (consts.padH * 0.5))
+                        // inverse relative distance from center of the pad to the ball
+                        // the closer the ball is to the center of the pad the less
+                        // randomness is applied
+                        @intFromFloat(
+                            consts.ball.maxRotationDeviationDeg * (1.0 - (dy / (consts.padH * 0.5))),
+                        ),
+                    )));
+                    const angleRad = randomAngle * (std.math.pi / 180.0);
+
+                    state.ball.velocity = state.ball.velocity.rotate(angleRad);
                 }
 
                 if (box.type == .Wall) {
