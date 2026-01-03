@@ -5,8 +5,8 @@ const physicsSystem = @import("systems/physics.zig").Physics;
 const GameStateManager = @import("data/game-state.zig").GameStateManager;
 const RendererSystem = @import("systems/render.zig").RendererSystem;
 const InputSystem = @import("systems/input.zig").InputSystem;
-const logger = @import("utils/logger.zig").Logger;
 const consts = @import("utils/consts.zig");
+const movement = @import("gameplay/movement.zig");
 
 var alloc: std.mem.Allocator = undefined;
 
@@ -19,6 +19,8 @@ pub fn main() !void {
     rl.initWindow(consts.canvasW, consts.canvasH, "pong :)");
     defer rl.closeWindow();
 
+    rl.setTargetFPS(60);
+
     var physics = physicsSystem.init();
 
     var gameStateManager = try GameStateManager.init(alloc);
@@ -27,25 +29,22 @@ pub fn main() !void {
     var renderer = RendererSystem.init();
     const input = InputSystem.init(
         .{ // up
-            .keyDown = movePlayerPadUp,
-            .keyUp = stopPlayerPad,
+            .keyDown = movement.movePlayerPadUp,
+            .keyUp = movement.stopPlayerPad,
         },
         .{ // down
-            .keyDown = movePlayerPadDown,
-            .keyUp = stopPlayerPad,
+            .keyDown = movement.movePlayerPadDown,
+            .keyUp = movement.stopPlayerPad,
         },
-        .{
-            .keyDown = movePlayerPadUp,
-            .keyUp = stopPlayerPad,
+        .{ // pause
+            .keyDown = movement.movePlayerPadUp,
+            .keyUp = movement.stopPlayerPad,
         },
-        .{
-            .keyDown = movePlayerPadUp,
-            .keyUp = stopPlayerPad,
+        .{ // exit
+            .keyDown = movement.movePlayerPadUp,
+            .keyUp = movement.stopPlayerPad,
         },
     );
-    // var log = logger.init(alloc);
-
-    rl.setTargetFPS(60);
 
     // --- main loop
     while (!rl.windowShouldClose()) {
@@ -54,19 +53,4 @@ pub fn main() !void {
         try renderer.draw();
     }
     // ---
-}
-
-fn movePlayerPadUp() void {
-    const state = GameStateManager.getState();
-    state.playerPad.?.velocity.y = -consts.padSpeed;
-}
-
-fn movePlayerPadDown() void {
-    const state = GameStateManager.getState();
-    state.playerPad.?.velocity.y = consts.padSpeed;
-}
-
-fn stopPlayerPad() void {
-    const state = GameStateManager.getState();
-    state.playerPad.?.velocity = rl.Vector2.zero();
 }
