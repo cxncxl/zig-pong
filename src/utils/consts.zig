@@ -27,7 +27,7 @@ pub const winningScore = 8;
 
 pub const ai = .{
     // the higher - more difficult
-    .velocityMultiplier = 1,
+    .velocityMultiplier = 1.5,
     // the same as above
     .maxVelocityMultiplier = 1,
 };
