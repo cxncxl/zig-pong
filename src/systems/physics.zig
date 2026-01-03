@@ -147,6 +147,14 @@ pub const Physics = struct {
                     const angleRad = randomAngle * (std.math.pi / 180.0);
 
                     state.ball.velocity = state.ball.velocity.rotate(angleRad);
+
+                    // prevent the ball from getting stuck in a pad
+                    const ballHorizontalDirection = state.ball.velocity.x;
+                    if (ballHorizontalDirection < 0) {
+                        state.ball.position.x -= consts.padW;
+                    } else {
+                        state.ball.position.x += consts.padW;
+                    }
                 }
 
                 if (box.type == .Wall) {
@@ -154,6 +162,14 @@ pub const Physics = struct {
                         .x = state.ball.velocity.x,
                         .y = -state.ball.velocity.y,
                     };
+                    //
+                    // prevent the ball from getting stuck in a wall
+                    const ballVerticalDirection = state.ball.velocity.y;
+                    if (ballVerticalDirection < 0) {
+                        state.ball.position.y -= 3;
+                    } else {
+                        state.ball.position.y += 3;
+                    }
                 }
 
                 break;
