@@ -7,7 +7,7 @@ const RendererSystem = @import("systems/render.zig").RendererSystem;
 const InputSystem = @import("systems/input.zig").InputSystem;
 const consts = @import("utils/consts.zig");
 const movement = @import("gameplay/movement.zig");
-const ballControls = @import("gameplay/ball.zig");
+const ballSystem = @import("gameplay/ball.zig");
 
 var alloc: std.mem.Allocator = undefined;
 
@@ -38,7 +38,7 @@ pub fn main() !void {
             .keyUp = movement.stopPlayerPad,
         },
         .{ // pause
-            .keyDown = ballControls.toggleBall,
+            .keyDown = ballSystem.toggleBall,
             .keyUp = movement.stopPlayerPad,
         },
         .{ // exit
@@ -51,6 +51,7 @@ pub fn main() !void {
     while (!rl.windowShouldClose()) {
         physics.update();
         input.update();
+        ballSystem.trackBall();
         try renderer.draw();
     }
     // ---

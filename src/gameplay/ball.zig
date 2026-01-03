@@ -53,3 +53,15 @@ pub fn takeoutBall() void {
     };
     state.ball.velocity = rl.Vector2.zero();
 }
+
+pub fn trackBall() void {
+    const state = GameStateManager.getState();
+
+    if (state.ball.position.x < 0) {
+        state.scoreRight += 1;
+        takeoutBall();
+    } else if (state.ball.position.x > consts.canvasW) {
+        state.scoreLeft += 1;
+        takeoutBall();
+    }
+}

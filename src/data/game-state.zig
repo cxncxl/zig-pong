@@ -40,5 +40,8 @@ pub const GameState = struct {
 
     ball: Ball,
 
+    scoreLeft: i32 = 0,
+    scoreRight: i32 = 0,
+
     playerPad: ?*Pad,
 };
