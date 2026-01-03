@@ -3,6 +3,7 @@ const rl = @import("raylib");
 const GameState = @import("../data/game-state.zig").GameState;
 const GameStateManager = @import("../data/game-state.zig").GameStateManager;
 const Pad = @import("../data/pad.zig").Pad;
+const Ball = @import("../data/ball.zig").Ball;
 const mathHelpers = @import("../utils/math.zig");
 const consts = @import("../utils/consts.zig");
 
@@ -28,6 +29,8 @@ pub const Physics = struct {
 
         updatePad(&gameState.leftPad, self.dt);
         updatePad(&gameState.rightPad, self.dt);
+
+        updateBall(&gameState.ball, self.dt);
     }
 
     fn fetchFPS(self: *Physics) void {
@@ -41,5 +44,17 @@ pub const Physics = struct {
             0,
             consts.canvasH - consts.padH,
         );
+    }
+
+    /// TODO: implement
+    fn updateBall(ball: *Ball, dt: f32) void {
+        const gameState = GameStateManager.getState();
+
+        if (gameState.ball.state == .Idle) {
+            return;
+        }
+
+        ball.position.x += ball.velocity.x * dt;
+        ball.position.y += ball.velocity.y * dt;
     }
 };

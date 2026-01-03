@@ -38,6 +38,10 @@ pub const InputSystem = struct {
         if (rl.isKeyReleased(rl.KeyboardKey.s)) {
             self.down.keyUp();
         }
+
+        if (rl.isKeyPressed(rl.KeyboardKey.space)) {
+            self.pause.keyDown();
+        }
     }
 };
 

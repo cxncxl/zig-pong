@@ -18,5 +18,5 @@ pub const ball = .{
         .b = 230,
         .a = 255,
     },
-    .speed = canvasH * 0.05,
+    .speed = canvasH * 0.5,
 };
