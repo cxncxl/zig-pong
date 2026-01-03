@@ -52,6 +52,7 @@ pub fn main() !void {
         physics.update();
         input.update();
         ballSystem.trackBall();
+        GameStateManager.checkWinLoose();
         try renderer.draw();
     }
     // ---

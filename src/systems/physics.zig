@@ -39,6 +39,12 @@ pub const Physics = struct {
     }
 
     fn updatePad(pad: *Pad, dt: f32) void {
+        const state = GameStateManager.getState();
+
+        if (state.winner != null) {
+            return;
+        }
+
         pad.position.y = mathHelpers.clamp(
             pad.position.y + pad.velocity.y * dt,
             0,
@@ -46,9 +52,12 @@ pub const Physics = struct {
         );
     }
 
-    /// TODO: implement
     fn updateBall(ball: *Ball, dt: f32) void {
         const gameState = GameStateManager.getState();
+
+        if (gameState.winner != null) {
+            return;
+        }
 
         if (gameState.ball.state == .Idle) {
             return;

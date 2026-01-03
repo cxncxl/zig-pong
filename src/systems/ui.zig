@@ -10,14 +10,48 @@ pub fn drawScore() void {
         "%d - %d",
         .{ state.scoreLeft, state.scoreRight },
     );
-    const textW = rl.measureText(
+    drawText(
+        @as(i32, consts.canvasW / 2),
         scoreText,
+    );
+}
+
+pub fn drawWinner() void {
+    const state = GameStateManager.getState();
+
+    if (state.winner == null) {
+        return;
+    }
+
+    const winnerText = "You won!";
+    const looserText = "You lost!";
+
+    drawText(
+        @as(i32, consts.canvasW * 0.25),
+        switch (state.winner.?) {
+            .Left => winnerText,
+            .Right => looserText,
+        },
+    );
+
+    drawText(
+        @as(i32, consts.canvasW * 0.75),
+        switch (state.winner.?) {
+            .Left => looserText,
+            .Right => winnerText,
+        },
+    );
+}
+
+fn drawText(cx: i32, text: [:0]const u8) void {
+    const textW = rl.measureText(
+        text,
         32,
     );
     const halfW = @as(f32, @floatFromInt(textW)) * 0.5;
     rl.drawText(
-        scoreText,
-        @as(i32, consts.canvasW * 0.5) - @as(i32, @intFromFloat(halfW)),
+        text,
+        cx - @as(i32, @intFromFloat(halfW)),
         10,
         32,
         .{

@@ -20,3 +20,5 @@ pub const ball = .{
     },
     .speed = canvasH * 1,
 };
+
+pub const winningScore = 8;

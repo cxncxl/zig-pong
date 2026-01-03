@@ -18,6 +18,8 @@ pub const GameStateManager = struct {
         state.ball = Ball.new();
         state.scoreRight = 0;
         state.scoreLeft = 0;
+        state.state = .Idle;
+        state.winner = null;
 
         // TODO: de-hardcode
         state.playerPad = &state.leftPad;
@@ -34,6 +36,16 @@ pub const GameStateManager = struct {
     pub fn getState() *GameState {
         return state;
     }
+
+    pub fn checkWinLoose() void {
+        if (state.scoreLeft >= consts.winningScore) {
+            state.winner = .Left;
+            state.state = .Idle;
+        } else if (state.scoreRight >= consts.winningScore) {
+            state.winner = .Right;
+            state.state = .Idle;
+        }
+    }
 };
 
 pub const GameState = struct {
@@ -44,6 +56,10 @@ pub const GameState = struct {
 
     scoreLeft: i32 = 0,
     scoreRight: i32 = 0,
+
+    winner: ?enum { Left, Right } = null,
+
+    state: enum { Idle, Active } = .Idle,
 
     playerPad: ?*Pad,
 };

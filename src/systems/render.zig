@@ -46,6 +46,7 @@ pub const RendererSystem = struct {
         );
 
         UI.drawScore();
+        UI.drawWinner();
 
         rl.endDrawing();
     }
