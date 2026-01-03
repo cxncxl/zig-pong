@@ -2,6 +2,7 @@ const rl = @import("raylib");
 
 const GameState = @import("../data/game-state.zig").GameState;
 const GameStateManager = @import("../data/game-state.zig").GameStateManager;
+const UI = @import("ui.zig");
 const consts = @import("../utils/consts.zig");
 
 /// A system responsible for renderign game object based on the game state
@@ -43,6 +44,8 @@ pub const RendererSystem = struct {
             self.gameState.ball.radius,
             self.gameState.ball.color,
         );
+
+        UI.drawScore();
 
         rl.endDrawing();
     }
