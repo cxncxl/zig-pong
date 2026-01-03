@@ -21,7 +21,6 @@ pub const Ball = struct {
         };
 
         return Ball{
-            // TODO: must be at either one of the pads
             .position = rl.Vector2{
                 .x = x,
                 .y = consts.canvasH / 2,
