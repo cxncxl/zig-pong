@@ -2,10 +2,9 @@ const std = @import("std");
 const rl = @import("raylib");
 
 const physicsSystem = @import("systems/physics.zig").Physics;
+const GameState = @import("data/game-state.zig").GameState;
 const logger = @import("utils/logger.zig").Logger;
-
-const winH = 600;
-const winW = 800;
+const consts = @import("utils/consts.zig");
 
 var alloc: std.mem.Allocator = undefined;
 
@@ -15,10 +14,11 @@ pub fn main() !void {
 
     alloc = gpa.allocator();
 
-    rl.initWindow(winW, winH, "pong :)");
+    rl.initWindow(consts.canvasW, consts.canvasH, "pong :)");
     defer rl.closeWindow();
 
     var physics = physicsSystem.init();
+    var state = GameState.init();
     // var log = logger.init(alloc);
 
     rl.setTargetFPS(60); // TODO: figure out
