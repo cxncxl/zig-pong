@@ -11,7 +11,7 @@ pub const padMargin = canvasH * 0.05;
 pub const padSpeed = canvasH - padH;
 
 pub const ball = .{
-    .radius = canvasH * 0.01,
+    .radius = canvasH * 0.015,
     .color = rl.Color{
         .r = 200,
         .g = 220,

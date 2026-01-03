@@ -14,7 +14,7 @@ pub const GameStateManager = struct {
 
         state.leftPad = Pad.new(.Left, .Player);
         state.rightPad = Pad.new(.Right, .AI);
-        state.ball = Ball.new();
+        state.ball = Ball.new(.LeftPad);
 
         // TODO: de-hardcode
         state.playerPad = &state.leftPad;
