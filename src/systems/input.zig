@@ -28,7 +28,7 @@ pub const InputSystem = struct {
         }
 
         if (rl.isKeyReleased(rl.KeyboardKey.w)) {
-            self.up.keyUp();
+            self.up.keyUp.?();
         }
 
         if (rl.isKeyDown(rl.KeyboardKey.s)) {
@@ -36,11 +36,15 @@ pub const InputSystem = struct {
         }
 
         if (rl.isKeyReleased(rl.KeyboardKey.s)) {
-            self.down.keyUp();
+            self.down.keyUp.?();
         }
 
         if (rl.isKeyPressed(rl.KeyboardKey.space)) {
             self.pause.keyDown();
+        }
+
+        if (rl.isKeyPressed(rl.KeyboardKey.escape)) {
+            self.exit.keyDown();
         }
     }
 };
@@ -49,5 +53,5 @@ const keyHandler = struct {
     /// handler for key being pressed
     keyDown: fn () void,
     /// handler for key being released
-    keyUp: fn () void,
+    keyUp: ?fn () void,
 };

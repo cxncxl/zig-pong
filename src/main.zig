@@ -40,11 +40,11 @@ pub fn main() !void {
         },
         .{ // pause
             .keyDown = ballSystem.toggleBall,
-            .keyUp = movement.stopPlayerPad,
+            .keyUp = null,
         },
         .{ // exit
-            .keyDown = movement.movePlayerPadUp,
-            .keyUp = movement.stopPlayerPad,
+            .keyDown = rl.closeWindow,
+            .keyUp = null,
         },
     );
 
