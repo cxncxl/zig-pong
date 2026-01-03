@@ -18,11 +18,11 @@ pub const GameStateManager = struct {
         state.ball = Ball.new();
         state.scoreRight = 0;
         state.scoreLeft = 0;
-        state.state = .Idle;
         state.winner = null;
 
         // TODO: de-hardcode
         state.playerPad = &state.leftPad;
+        state.aiPad = &state.rightPad;
 
         return GameStateManager{
             .alloc = alloc,
@@ -40,10 +40,8 @@ pub const GameStateManager = struct {
     pub fn checkWinLoose() void {
         if (state.scoreLeft >= consts.winningScore) {
             state.winner = .Left;
-            state.state = .Idle;
         } else if (state.scoreRight >= consts.winningScore) {
             state.winner = .Right;
-            state.state = .Idle;
         }
     }
 };
@@ -59,7 +57,6 @@ pub const GameState = struct {
 
     winner: ?enum { Left, Right } = null,
 
-    state: enum { Idle, Active } = .Idle,
-
     playerPad: ?*Pad,
+    aiPad: ?*Pad,
 };

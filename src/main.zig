@@ -5,6 +5,7 @@ const physicsSystem = @import("systems/physics.zig").Physics;
 const GameStateManager = @import("data/game-state.zig").GameStateManager;
 const RendererSystem = @import("systems/render.zig").RendererSystem;
 const InputSystem = @import("systems/input.zig").InputSystem;
+const AISystem = @import("systems//ai.zig");
 const consts = @import("utils/consts.zig");
 const movement = @import("gameplay/movement.zig");
 const ballSystem = @import("gameplay/ball.zig");
@@ -52,6 +53,7 @@ pub fn main() !void {
         physics.update();
         input.update();
         ballSystem.trackBall();
+        AISystem.update();
         GameStateManager.checkWinLoose();
         try renderer.draw();
     }
