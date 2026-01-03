@@ -2,6 +2,7 @@ const std = @import("std");
 const rl = @import("raylib");
 
 const Pad = @import("pad.zig").Pad;
+const Ball = @import("ball.zig").Ball;
 
 var state: *GameState = undefined;
 
@@ -13,6 +14,7 @@ pub const GameStateManager = struct {
 
         state.leftPad = Pad.new(.Left, .Player);
         state.rightPad = Pad.new(.Right, .AI);
+        state.ball = Ball.new();
 
         // TODO: de-hardcode
         state.playerPad = &state.leftPad;
@@ -34,6 +36,8 @@ pub const GameStateManager = struct {
 pub const GameState = struct {
     leftPad: Pad,
     rightPad: Pad,
+
+    ball: Ball,
 
     playerPad: ?*Pad,
 };

@@ -38,6 +38,12 @@ pub const RendererSystem = struct {
             self.gameState.rightPad.color,
         );
 
+        rl.drawCircleV(
+            self.gameState.ball.position,
+            self.gameState.ball.radius,
+            self.gameState.ball.color,
+        );
+
         rl.endDrawing();
     }
 };
