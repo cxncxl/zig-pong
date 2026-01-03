@@ -1,5 +1,9 @@
 const rl = @import("raylib");
 
+const GameState = @import("../data/game-state.zig").GameState;
+const GameStateManager = @import("../data/game-state.zig").GameStateManager;
+const Pad = @import("../data/pad.zig").Pad;
+
 /// Physics data + logic
 /// mainly used for fetching FPS
 pub const Physics = struct {
@@ -16,7 +20,20 @@ pub const Physics = struct {
 
     /// updates dt and FPS, must be called at the end of each frame
     pub fn update(self: *Physics) void {
+        const gameState = GameStateManager.getState();
+
+        self.fetchFPS();
+
+        updatePad(&gameState.leftPad, self.dt);
+        updatePad(&gameState.rightPad, self.dt);
+    }
+
+    fn fetchFPS(self: *Physics) void {
         self.dt = rl.getFrameTime();
         self.fps = @floatFromInt(rl.getFPS());
+    }
+
+    fn updatePad(pad: *Pad, dt: f32) void {
+        pad.position.y += pad.velocity.y * dt;
     }
 };

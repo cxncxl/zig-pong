@@ -1,15 +1,16 @@
 const rl = @import("raylib");
 
 const GameState = @import("../data/game-state.zig").GameState;
+const GameStateManager = @import("../data/game-state.zig").GameStateManager;
 const consts = @import("../utils/consts.zig");
 
 /// A system responsible for renderign game object based on the game state
 pub const RendererSystem = struct {
     gameState: *GameState,
 
-    pub fn init(gameState: *GameState) RendererSystem {
+    pub fn init() RendererSystem {
         return RendererSystem{
-            .gameState = gameState,
+            .gameState = GameStateManager.getState(),
         };
     }
 

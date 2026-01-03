@@ -10,16 +10,8 @@ const consts = @import("../utils/consts.zig");
 pub const Pad = struct {
     /// position of the pad
     /// the X coord must be only set during initialization
-    position: struct {
-        // TODO: a pad should never move by the X axis
-        x: f32,
-        y: f32,
-    },
-    /// velocity of the pad
-    velocity: struct {
-        x: f32,
-        y: f32,
-    },
+    position: rl.Vector2,
+    velocity: rl.Vector2,
     /// whether the pad is controlled by the player or the AI
     controlledBy: ControlledBy,
     /// pad's color

@@ -1,23 +1,39 @@
 const std = @import("std");
+const rl = @import("raylib");
 
 const Pad = @import("pad.zig").Pad;
+
+var state: *GameState = undefined;
+
+pub const GameStateManager = struct {
+    alloc: std.mem.Allocator,
+
+    pub fn init(alloc: std.mem.Allocator) !GameStateManager {
+        state = try alloc.create(GameState);
+
+        state.leftPad = Pad.new(.Left, .Player);
+        state.rightPad = Pad.new(.Right, .AI);
+
+        // TODO: de-hardcode
+        state.playerPad = &state.leftPad;
+
+        return GameStateManager{
+            .alloc = alloc,
+        };
+    }
+
+    pub fn deinit(self: *GameStateManager) void {
+        self.alloc.destroy(state);
+    }
+
+    pub fn getState() *GameState {
+        return state;
+    }
+};
 
 pub const GameState = struct {
     leftPad: Pad,
     rightPad: Pad,
 
-    playerPad: *Pad,
-
-    /// has to be freed then
-    pub fn init(alloc: std.mem.Allocator) !*GameState {
-        var gameState = try alloc.create(GameState);
-
-        gameState.leftPad = Pad.new(.Left, .Player);
-        gameState.rightPad = Pad.new(.Right, .AI);
-
-        // TODO: de-hardcode
-        gameState.playerPad = &gameState.leftPad;
-
-        return gameState;
-    }
+    playerPad: ?*Pad,
 };
