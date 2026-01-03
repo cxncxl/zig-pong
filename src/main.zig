@@ -29,19 +29,8 @@ pub fn main() !void {
 
     // --- main loop
     while (!rl.windowShouldClose()) {
-        rl.beginDrawing();
-        rl.clearBackground(.{
-            .r = 18,
-            .g = 18,
-            .b = 18,
-            .a = 255,
-        });
-
         physics.update();
-
         try renderer.draw();
-
-        rl.endDrawing();
     }
     // ---
 }

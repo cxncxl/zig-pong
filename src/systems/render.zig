@@ -14,6 +14,14 @@ pub const RendererSystem = struct {
     }
 
     pub fn draw(self: *RendererSystem) !void {
+        rl.beginDrawing();
+        rl.clearBackground(.{
+            .r = 18,
+            .g = 18,
+            .b = 18,
+            .a = 255,
+        });
+
         rl.drawRectangle(
             @intFromFloat(self.gameState.leftPad.position.x),
             @intFromFloat(self.gameState.leftPad.position.y),
@@ -28,5 +36,7 @@ pub const RendererSystem = struct {
             @intFromFloat(consts.padH),
             self.gameState.rightPad.color,
         );
+
+        rl.endDrawing();
     }
 };
