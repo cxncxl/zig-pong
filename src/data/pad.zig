@@ -1,4 +1,6 @@
-const consts = @import("utils/consts.zig");
+const rl = @import("raylib");
+
+const consts = @import("../utils/consts.zig");
 
 /// struct for pad data
 ///
@@ -21,33 +23,24 @@ pub const Pad = struct {
     /// whether the pad is controlled by the player or the AI
     controlledBy: ControlledBy,
     /// pad's color
-    collor: struct {
-        /// red
-        r: u8,
-        /// green
-        g: u8,
-        /// blue
-        b: u8,
-        /// alpha
-        a: u8,
-    },
+    color: rl.Color,
 
     pub fn new(
         orientation: enum { Left, Right },
         controlledBy: ControlledBy,
     ) Pad {
         const x = switch (orientation) {
-            .Left => consts.padMargin,
-            .Right => consts.canvasW - consts.padMargin,
+            .Left => @as(f32, consts.padMargin),
+            .Right => @as(f32, consts.canvasW - consts.padMargin - consts.padW),
         };
         const color = switch (controlledBy) {
-            .Player => .{
+            .Player => rl.Color{
                 .r = 240,
                 .g = 230,
                 .b = 240,
                 .a = 255,
             },
-            .AI => .{
+            .AI => rl.Color{
                 .r = 245,
                 .g = 200,
                 .b = 200,

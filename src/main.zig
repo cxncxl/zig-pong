@@ -3,6 +3,7 @@ const rl = @import("raylib");
 
 const physicsSystem = @import("systems/physics.zig").Physics;
 const GameState = @import("data/game-state.zig").GameState;
+const RendererSystem = @import("systems/render.zig").RendererSystem;
 const logger = @import("utils/logger.zig").Logger;
 const consts = @import("utils/consts.zig");
 
@@ -18,7 +19,10 @@ pub fn main() !void {
     defer rl.closeWindow();
 
     var physics = physicsSystem.init();
-    var state = GameState.init();
+    const state = try GameState.init(alloc);
+    defer alloc.destroy(state);
+
+    var renderer = RendererSystem.init(@constCast(state));
     // var log = logger.init(alloc);
 
     rl.setTargetFPS(60); // TODO: figure out
@@ -34,6 +38,8 @@ pub fn main() !void {
         });
 
         physics.update();
+
+        try renderer.draw();
 
         rl.endDrawing();
     }
