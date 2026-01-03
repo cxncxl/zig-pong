@@ -24,3 +24,10 @@ pub const ball = .{
 };
 
 pub const winningScore = 8;
+
+pub const ai = .{
+    // the higher - more difficult
+    .velocityMultiplier = 1,
+    // the same as above
+    .maxVelocityMultiplier = 1,
+};

@@ -15,8 +15,8 @@ pub fn update() void {
     const dy = ballY - selfY;
 
     state.aiPad.?.velocity.y = mathUtils.clamp(
-        dy,
-        -consts.padSpeed,
-        consts.padSpeed,
+        dy * consts.ai.velocityMultiplier,
+        -consts.padSpeed * consts.ai.maxVelocityMultiplier,
+        consts.padSpeed * consts.ai.maxVelocityMultiplier,
     );
 }
