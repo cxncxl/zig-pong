@@ -3,6 +3,8 @@ const rl = @import("raylib");
 const GameState = @import("../data/game-state.zig").GameState;
 const GameStateManager = @import("../data/game-state.zig").GameStateManager;
 const Pad = @import("../data/pad.zig").Pad;
+const mathHelpers = @import("../utils/math.zig");
+const consts = @import("../utils/consts.zig");
 
 /// Physics data + logic
 /// mainly used for fetching FPS
@@ -34,6 +36,10 @@ pub const Physics = struct {
     }
 
     fn updatePad(pad: *Pad, dt: f32) void {
-        pad.position.y += pad.velocity.y * dt;
+        pad.position.y = mathHelpers.clamp(
+            pad.position.y + pad.velocity.y * dt,
+            0,
+            consts.canvasH - consts.padH,
+        );
     }
 };
