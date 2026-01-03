@@ -49,7 +49,12 @@ pub fn takeoutBall() void {
     state.ball.state = .Idle;
     state.ball.position = rl.Vector2{
         .x = consts.canvasW / 2,
-        .y = consts.canvasH / 2,
+        .y = consts.canvasH / 2 + @as(
+            f32,
+            @floatFromInt(
+                rl.getRandomValue(0, @as(f32, @floatFromInt(consts.canvasW)) * 0.25),
+            ),
+        ),
     };
     state.ball.velocity = rl.Vector2.zero();
 }

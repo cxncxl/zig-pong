@@ -56,5 +56,80 @@ pub const Physics = struct {
 
         ball.position.x += ball.velocity.x * dt;
         ball.position.y += ball.velocity.y * dt;
+
+        checkBallCollision();
+    }
+
+    /// checks collision of the ball with both pads and top/bottom walls
+    fn checkBallCollision() void {
+        const state = GameStateManager.getState();
+
+        const CollisionBox = struct {
+            type: enum { Wall, Pad },
+            rect: rl.Rectangle,
+        };
+
+        const boxes: [4]CollisionBox = .{
+            .{
+                .type = .Pad,
+                .rect = rl.Rectangle{
+                    .x = state.leftPad.position.x,
+                    .y = state.leftPad.position.y,
+                    .width = consts.padW,
+                    .height = consts.padH,
+                },
+            },
+            .{
+                .type = .Pad,
+                .rect = rl.Rectangle{
+                    .x = state.rightPad.position.x,
+                    .y = state.rightPad.position.y,
+                    .width = consts.padW,
+                    .height = consts.padH,
+                },
+            },
+            .{
+                .type = .Wall,
+                .rect = rl.Rectangle{
+                    .x = 0,
+                    .y = 0,
+                    .width = consts.canvasW,
+                    .height = 3,
+                },
+            },
+            .{
+                .type = .Wall,
+                .rect = rl.Rectangle{
+                    .x = 0,
+                    .y = consts.canvasH - 3,
+                    .width = consts.canvasW,
+                    .height = 3,
+                },
+            },
+        };
+
+        for (boxes) |box| {
+            if (rl.checkCollisionCircleRec(
+                state.ball.position,
+                state.ball.radius,
+                box.rect,
+            )) {
+                if (box.type == .Pad) {
+                    state.ball.velocity = rl.Vector2{
+                        .x = -state.ball.velocity.x,
+                        .y = state.ball.velocity.y,
+                    };
+                }
+
+                if (box.type == .Wall) {
+                    state.ball.velocity = rl.Vector2{
+                        .x = state.ball.velocity.x,
+                        .y = -state.ball.velocity.y,
+                    };
+                }
+
+                break;
+            }
+        }
     }
 };
