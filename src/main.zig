@@ -21,7 +21,7 @@ pub fn main() !void {
     rl.initWindow(consts.canvasW, consts.canvasH, "pong :)");
     defer rl.closeWindow();
 
-    rl.setTargetFPS(60);
+    rl.setTargetFPS(30);
 
     var physics = physicsSystem.init();
 

@@ -136,7 +136,7 @@ pub const Physics = struct {
                     const dy = @abs(rectCenterY - ballCenterY);
                     const randomAngle = @as(f32, @floatFromInt(rl.getRandomValue(
                         0,
-                        // 1 / (dy / (consts.padH * 0.5))
+                        // 1 - (dy / (consts.padH * 0.5))
                         // inverse relative distance from center of the pad to the ball
                         // the closer the ball is to the center of the pad the less
                         // randomness is applied
